@@ -1,6 +1,6 @@
 import { getDuckDBTimestampStringFromMicroseconds } from './conversion/dateTimeStringConversion.js';
 import { DuckDBToStringOptions } from './DuckDBToStringOptions.js';
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 export class DuckDBTimestampTZValue extends SpecialDuckDBValue {

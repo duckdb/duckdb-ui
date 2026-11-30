@@ -1,4 +1,4 @@
-import { Json } from '@duckdb/data-values';
+import { Json } from './Json.js';
 import { DuckDBTypeId } from './DuckDBTypeId.js';
 import { quotedIdentifier, quotedString } from './sql.js';
 

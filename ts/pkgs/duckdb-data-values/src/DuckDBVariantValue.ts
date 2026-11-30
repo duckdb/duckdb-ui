@@ -1,25 +1,22 @@
+import { DuckDBType, Json } from '@duckdb/data-types';
 import { duckDBValueToSql } from './conversion/duckDBValueToSql.js';
 import { jsonFromDuckDBValue } from './conversion/jsonFromDuckDBValue.js';
 import { DuckDBToStringOptions } from './DuckDBToStringOptions.js';
 import { DuckDBValue } from './DuckDBValue.js';
-import { Json } from './Json.js';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 /**
  * One VARIANT value: the value it holds, and that value's own DuckDB type (e.g. INTEGER, DECIMAL(38,10) or
- * STRUCT(a VARCHAR, b INTEGER)). Each row of a VARIANT column can hold a different type.
- *
- * The type is generic because @duckdb/data-types depends on this package: pass a DuckDBType from there.
+ * STRUCT(a VARCHAR, b INTEGER)). Each row of a VARIANT column can hold a different type, so unlike other values the
+ * type is stored with the value rather than only in the column's type.
  *
  * The string, SQL and JSON forms are the held value's.
  */
-export class DuckDBVariantValue<
-  TType extends { toString(): string } = { toString(): string },
-> extends SpecialDuckDBValue {
+export class DuckDBVariantValue extends SpecialDuckDBValue {
   public readonly value: Exclude<DuckDBValue, null>;
-  public readonly type: TType;
+  public readonly type: DuckDBType;
 
-  public constructor(value: Exclude<DuckDBValue, null>, type: TType) {
+  public constructor(value: Exclude<DuckDBValue, null>, type: DuckDBType) {
     super();
     this.value = value;
     this.type = type;
@@ -32,7 +29,8 @@ export class DuckDBVariantValue<
   }
 
   public toSql(): string {
-    return `${duckDBValueToSql(this.value)}::VARIANT`;
+    // Parenthesised so the cast applies to the whole value: -1::VARIANT would parse as -(1::VARIANT).
+    return `(${duckDBValueToSql(this.value)})::VARIANT`;
   }
 
   public toJson(): Json {

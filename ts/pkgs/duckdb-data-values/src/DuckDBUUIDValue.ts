@@ -1,5 +1,5 @@
 import { hexFromBlob } from './conversion/hexFromBlob.js';
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 export class DuckDBUUIDValue extends SpecialDuckDBValue {

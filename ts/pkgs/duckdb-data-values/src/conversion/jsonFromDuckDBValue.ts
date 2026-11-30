@@ -1,5 +1,5 @@
 import { DuckDBValue } from '../DuckDBValue.js';
-import { Json } from '../Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from '../SpecialDuckDBValue.js';
 
 export function jsonFromDuckDBValue(value: DuckDBValue): Json {

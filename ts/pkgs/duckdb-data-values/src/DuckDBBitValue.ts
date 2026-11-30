@@ -1,4 +1,4 @@
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 export class DuckDBBitValue extends SpecialDuckDBValue {

@@ -1,5 +1,5 @@
 import { getDuckDBTimeStringFromNanosecondsInDay } from './conversion/dateTimeStringConversion.js';
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 export class DuckDBTimeNanosecondsValue extends SpecialDuckDBValue {

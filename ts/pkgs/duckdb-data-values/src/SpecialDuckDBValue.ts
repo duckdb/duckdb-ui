@@ -1,5 +1,5 @@
 import { DuckDBToStringOptions } from './DuckDBToStringOptions.js';
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 
 export abstract class SpecialDuckDBValue {
   // The presence of this function can be used to identify SpecialDuckDBValue objects.
