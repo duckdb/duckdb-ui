@@ -1,5 +1,5 @@
 import { stringFromBlob } from './conversion/stringFromBlob.js';
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 export class DuckDBBlobValue extends SpecialDuckDBValue {

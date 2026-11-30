@@ -2,7 +2,7 @@ import { displayStringForDuckDBValue } from './conversion/displayStringForDuckDB
 import { jsonFromDuckDBValue } from './conversion/jsonFromDuckDBValue.js';
 import { duckDBValueToSql } from './conversion/duckDBValueToSql.js';
 import { DuckDBStructEntry } from './DuckDBStructEntry.js';
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 export class DuckDBStructValue extends SpecialDuckDBValue {

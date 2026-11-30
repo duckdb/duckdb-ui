@@ -2,7 +2,7 @@ import {
   DuckDBDecimalFormatOptions,
   stringFromDecimal,
 } from './conversion/stringFromDecimal.js';
-import { Json } from './Json.js';
+import { Json } from '@duckdb/data-types';
 import { SpecialDuckDBValue } from './SpecialDuckDBValue.js';
 
 export class DuckDBDecimalValue extends SpecialDuckDBValue {

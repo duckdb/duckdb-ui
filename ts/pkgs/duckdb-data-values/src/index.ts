@@ -24,5 +24,5 @@ export { DuckDBTimeValue } from './DuckDBTimeValue.js';
 export { DuckDBToStringOptions } from './DuckDBToStringOptions.js';
 export { DuckDBUUIDValue } from './DuckDBUUIDValue.js';
 export { DuckDBValue } from './DuckDBValue.js';
-export { Json } from './Json.js';
+export { DuckDBVariantValue } from './DuckDBVariantValue.js';
 export { SpecialDuckDBValue } from './SpecialDuckDBValue.js';

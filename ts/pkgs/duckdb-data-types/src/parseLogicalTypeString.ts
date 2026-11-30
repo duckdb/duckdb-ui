@@ -40,6 +40,7 @@ import {
   UTINYINT,
   UUID,
   VARCHAR,
+  VARIANT,
 } from './DuckDBType.js';
 import {
   BOX_2D,
@@ -99,6 +100,7 @@ const simpleTypeMap: Record<string, DuckDBType> = {
   UTINYINT: UTINYINT,
   UUID: UUID,
   VARCHAR: VARCHAR,
+  VARIANT: VARIANT,
   WKB_BLOB: WKB_BLOB,
 };
 
