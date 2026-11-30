@@ -469,15 +469,15 @@ void HttpServer::DoHandleRun(const httplib::Request &req,
       UIStorageExtensionInfo::GetState(*db).FindOrCreateConnection(
           *db, connection_name);
   auto &context = *connection->context;
-  // Set errors_as_json
+  // Set errors_as_json for this UI connection only (not database-wide).
   if (!errors_as_json_string.empty()) {
-#if DUCKDB_VERSION_AT_LEAST(1, 5, 0)
-    auto &config = DBConfig::GetConfig(context);
-    config.user_settings.SetUserSetting(ErrorsAsJSONSetting::SettingIndex,
-                                        true);
-#else
+    auto errors_as_json = errors_as_json_string == "true";
     auto &config = ClientConfig::GetConfig(context);
-    config.errors_as_json = errors_as_json_string == "true";
+#if DUCKDB_VERSION_AT_LEAST(1, 5, 0)
+    config.user_settings.SetUserSetting(ErrorsAsJSONSetting::SettingIndex,
+                                        Value::BOOLEAN(errors_as_json));
+#else
+    config.errors_as_json = errors_as_json;
 #endif
   }
 
@@ -581,6 +581,10 @@ void HttpServer::DoHandleRun(const httplib::Request &req,
 #if DUCKDB_MAJOR_VERSION == 1 && DUCKDB_MINOR_VERSION < 5
       MetaTransaction::Get(*appender_context)
           .ModifyDatabase(catalog.GetAttached());
+#elif DUCKDB_VERSION_AT_LEAST(2, 1, 0)
+      MetaTransaction::Get(*appender_context)
+          .ModifyDatabase(*appender_context, catalog.GetAttached(),
+                          DatabaseModificationType::CREATE_CATALOG_ENTRY);
 #else
       MetaTransaction::Get(*appender_context)
           .ModifyDatabase(catalog.GetAttached(),
