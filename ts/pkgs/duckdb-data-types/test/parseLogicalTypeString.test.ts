@@ -37,6 +37,7 @@ import {
   UTINYINT,
   UUID,
   VARCHAR,
+  VARIANT,
 } from '../src/DuckDBType';
 import {
   BOX_2D,
@@ -178,6 +179,9 @@ suite('parseLogicalTypeString', () => {
     expect(parseLogicalTypeString('TIMESTAMPTZ_NS')).toStrictEqual(
       TIMESTAMPTZ_NS,
     );
+  });
+  test('VARIANT', () => {
+    expect(parseLogicalTypeString('VARIANT')).toStrictEqual(VARIANT);
   });
   test('SQLNULL', () => {
     expect(parseLogicalTypeString('SQLNULL')).toStrictEqual(SQLNULL);

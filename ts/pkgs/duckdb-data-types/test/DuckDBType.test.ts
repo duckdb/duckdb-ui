@@ -44,6 +44,7 @@ import {
   DuckDBUTinyIntType,
   DuckDBUUIDType,
   DuckDBVarCharType,
+  DuckDBVariantType,
   ENUM,
   FLOAT,
   HUGEINT,
@@ -74,6 +75,7 @@ import {
   UTINYINT,
   UUID,
   VARCHAR,
+  VARIANT,
 } from '../src/DuckDBType';
 
 suite('DuckDBBooleanType', () => {
@@ -928,6 +930,27 @@ suite('DuckDBAnyType', () => {
     expect(DuckDBAnyType.create('myany').toJson()).toStrictEqual({
       typeId: DuckDBTypeId.ANY,
       alias: 'myany',
+    });
+  });
+});
+
+suite('DuckDBVariantType', () => {
+  test('toString', () => {
+    expect(VARIANT.toString()).toBe('VARIANT');
+  });
+  test('toString short', () => {
+    expect(VARIANT.toString({ short: true })).toBe('VARIANT');
+  });
+  test('toString with alias', () => {
+    expect(DuckDBVariantType.create('myvariant').toString()).toBe('myvariant');
+  });
+  test('toJson', () => {
+    expect(VARIANT.toJson()).toStrictEqual({ typeId: DuckDBTypeId.VARIANT });
+  });
+  test('toJson with alias', () => {
+    expect(DuckDBVariantType.create('myvariant').toJson()).toStrictEqual({
+      typeId: DuckDBTypeId.VARIANT,
+      alias: 'myvariant',
     });
   });
 });
